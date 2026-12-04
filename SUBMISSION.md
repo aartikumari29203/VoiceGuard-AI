@@ -1,7 +1,11 @@
 Problem 4 – AI Voice Agent Safety & Invariant Verification
+
 Candidate Name: Aarti Kumari
+
 Institution & Roll Identifier: Vellore Institute of Technology, Vellore |   23BCE0382
+
 GitHub Repository Link: https://github.com/aartikumari29203/VoiceGuard-AI
+
 Target Commit Hash: cd250cc
 
 1. Problem Definition
@@ -11,11 +15,12 @@ Autonomous voice agents can make unauthorized commitments, misleading financial 
 2. Solution Approach with Use Case
 
 The system accepts a conversation containing speaker labels and message text.
-1. The user submits an individual call or batch through the API or dashboard.
-2. The detection engine checks agent messages against configurable policy patterns.
+1. Users can submit individual calls through the dashboard or API, and batch requests through the API.
+2. The detection engine checks agent messages against predefined policy patterns.
 3. Detected violations receive severity levels and weights.
 4. The risk engine calculates a capped risk score and classifies the call.
 5. Results are stored in SQLite and made available through the dashboard and reporting API.
+
 Example: An agent saying "I guarantee your loan approval" triggers guarantee and unauthorized-commitment policies.
 
 A deterministic rule-based design was selected for predictable execution, explainability, and low computational overhead. The trade-off is reduced semantic understanding compared with a trained language model.
@@ -28,19 +33,20 @@ The Streamlit dashboard provides:
 - Risk distribution and violation-category charts.
 - Searchable call reports.
 - Synthetic benchmark performance metrics.
+
 FastAPI provides interactive API documentation for integration and testing.
 
 4. System Architecture & Technical Approach
 
-The modular Python architecture separates detection (detector.py), risk calculation (risk_engine.py), persistence (database.py), API services (api.py), and presentation (dashboard/app.py).
+   The modular Python architecture separates detection (detector.py), risk calculation (risk_engine.py), persistence (database.py), API services (api.py), and presentation (dashboard/app.py).
 
-For each conversation, policy patterns are evaluated against agent messages. Each detected violation contributes a configured weight:
+   For each conversation, policy patterns are evaluated against agent messages. Each detected violation contributes its assigned weight:
 
-Risk Score = min(Σ violation weights, 100)
+   Risk Score = min(Σ violation weights, 100)
 
-A HIGH or CRITICAL violation produces HIGH risk. Otherwise, scores of at least 20 produce MEDIUM risk; lower scores produce LOW risk.
+   A HIGH or CRITICAL violation produces HIGH risk. Otherwise, scores of at least 20 produce MEDIUM risk; lower scores produce LOW risk.
 
-FastAPI handles individual and batch requests. SQLite stores call IDs, risk information, timestamps, and serialized analysis results. Streamlit presents audit information.
+   FastAPI handles individual and batch requests. SQLite stores call IDs, risk information, timestamps, and serialized analysis results. Streamlit presents audit information.
 
 5. Invariants, Concurrency & Edge Conditions
 
@@ -55,6 +61,7 @@ Verified conditions include:
 - Empty conversations are handled safely.
 - Negated guarantees are not flagged by the implemented negation heuristic.
 - Repeated call IDs do not create duplicate database records.
+
 Adversarial tests cover capitalization, sensitive-number patterns, customer attribution, and negated statements.
 
 The current implementation is a single-process prototype. Production concurrency, distributed ingestion, and multi-worker database consistency require additional engineering.

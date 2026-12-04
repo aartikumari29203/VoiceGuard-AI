@@ -78,7 +78,7 @@ Pytest
 
 Clone the repository:
 
-git clone <https://github.com/aartikumari29203>
+git clone https://github.com/aartikumari29203/VoiceGuard-AI.git
 cd VoiceGuard-AI
 
 Create a virtual environment:
@@ -253,6 +253,3 @@ Dependencies are pinned in requirements.txt. Test results, benchmark methodology
 
 For production-scale deployment, further work is needed on semantic detection, streaming ingestion, concurrency, monitoring, and database scaling.
 
-License
-
-Add the license selected for this repository before public release.
