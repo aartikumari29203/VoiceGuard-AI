@@ -1,10 +1,10 @@
 {
     "total_calls": 100000,
     "processed_calls": 100000,
-    "execution_time_seconds": 2.6094,
-    "calls_per_second": 38323.01,
-    "average_latency_ms": 0.0261,
-    "compliant_calls": 79832,
-    "non_compliant_calls": 20168,
-    "total_violations": 25288
+    "execution_time_seconds": 1.9057,
+    "calls_per_second": 52473.63,
+    "average_latency_ms": 0.0191,
+    "compliant_calls": 79955,
+    "non_compliant_calls": 20045,
+    "total_violations": 25001
 }

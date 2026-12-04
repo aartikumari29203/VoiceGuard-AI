@@ -2,7 +2,7 @@
 import time
 import random
 
-import statistics
+
 import json
 random.seed(42)
 from src.risk_engine import calculate_risk

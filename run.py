@@ -1,4 +1,5 @@
 
+
 import subprocess
 import sys
 import time
@@ -6,6 +7,17 @@ import time
 processes = []
 
 try:
+    # Step 1: Run sample evaluation
+    print("\n========== SAMPLE EVALUATION ==========\n")
+
+    subprocess.run(
+        [sys.executable, "check_engine.py"],
+        check=True
+    )
+
+    print("\nSample evaluation completed successfully.\n")
+
+    # Step 2: Start FastAPI
     api = subprocess.Popen([
         sys.executable, "-m", "uvicorn",
         "src.api:app",
@@ -16,6 +28,10 @@ try:
 
     time.sleep(2)
 
+    if api.poll() is not None:
+        raise RuntimeError("FastAPI failed to start.")
+
+    # Step 3: Start Streamlit
     dashboard = subprocess.Popen([
         sys.executable, "-m", "streamlit",
         "run", "dashboard/app.py",
@@ -47,3 +63,4 @@ finally:
             process.wait(timeout=5)
         except subprocess.TimeoutExpired:
             process.kill()
+

@@ -209,27 +209,27 @@ Calls processed
 
 Execution time
 
-2.6094 seconds
+1.9057 seconds
 
 Throughput
 
-38,323.01 calls/second
+52,473.63 calls/second
 
 Average latency
 
-0.0261 ms
+0.0191 ms
 
 Compliant calls
 
-79,832
+79,955
 
 Non-compliant calls
 
-20,168
+20,045
 
 Violations
 
-25,288
+25,001
 
 These are in-memory detection-engine measurements on synthetic conversations. They do not represent end-to-end API, database, or production voice-processing throughput.
 

@@ -26,3 +26,7 @@ for violation in result["violations"]:
     print(violation["policy_id"])
     print(violation["description"])
     print("Matched:", violation["matched_text"])
+if result["is_compliant"] or result["total_violations"] == 0:
+    raise SystemExit("Sample evaluation FAILED")
+
+print("\nSample evaluation PASSED")

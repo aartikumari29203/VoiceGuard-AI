@@ -1,8 +1,8 @@
 Problem 4 – AI Voice Agent Safety & Invariant Verification
 Candidate Name: Aarti Kumari
 Institution & Roll Identifier: Vellore Institute of Technology, Vellore |   23BCE0382
-GitHub Repository Link: [Enter Public GitHub URL]
-Target Commit Hash: [Enter Final Commit SHA]
+GitHub Repository Link: https://github.com/aartikumari29203/VoiceGuard-AI
+Target Commit Hash: 395d13b
 
 1. Problem Definition
 
@@ -62,14 +62,42 @@ The current implementation is a single-process prototype. Production concurrency
 6. Empirical Benchmarks & Performance Metrics
 
 A synthetic in-memory benchmark processed 100,000 generated conversations.
-Metric	Observed result
-Calls processed	100,000
-Execution time	2.6094 seconds
-Throughput	38,323.01 calls/second
-Average latency	0.0261 ms
-Compliant calls	79,832
-Non-compliant calls	20,168
-Violations detected	25,288Environment: Windows, Python 3.12.10, local virtual environment. Workload: synthetic conversations evaluated by the in-memory detection and risk-calculation engine.
+
+Metric
+
+Observed result
+
+Calls processed
+
+100,000
+
+Execution time
+
+1.9057 seconds
+
+Throughput
+
+52,473.63 calls/second
+
+Average latency
+
+0.0191 ms
+
+Compliant calls
+
+79,955
+
+Non-compliant calls
+
+20,045
+
+Violations detected
+
+25,001
+
+Environment: Windows, Python 3.12.10, local virtual environment.
+
+Workload: Synthetic conversations evaluated by the in-memory detection and risk-calculation engine.
 
 These results do not measure end-to-end API/database throughput or production accuracy. Precision, recall, and false-negative rates have not yet been established against a labelled dataset.
 
@@ -81,7 +109,7 @@ At 10× workload, likely bottlenecks include sequential processing, Python execu
 
 8. AI Assistance Audit Log
 
-AI-assisted development tools were used selectively for debugging support, code review suggestions, and test-case brainstorming. All implementation changes were reviewed, modified where necessary, and validated through local execution and automated tests.
+ChatGPT was used selectively for debugging assistance, code review suggestions, and test-case brainstorming. All implementation changes were reviewed, modified where necessary, and validated through local execution and automated tests.
 
 During development, an initial risk-classification implementation incorrectly assigned MEDIUM risk to a violation explicitly marked HIGH severity. This was identified through testing and corrected by prioritizing violation severity over the numerical score threshold.
 
